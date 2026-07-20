@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+
+  - job_name: yace
+    scrape_interval: 150s
+    static_configs:
+      #Target2ScrapingMetrics
+      - targets: ['172.17.0.1:5000']
+        labels:
+          env: "PROD"
+
+remote_write:
+  # This is where the magic of "pushing" to your central server happens
+  - url: ""
+    # If the endpoint receiving metrics has authentication
+    #basic_auth:
+    #  username: ""
+    #  password: ""
