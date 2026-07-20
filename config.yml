@@ -1,0 +1,27 @@
+apiVersion: v1alpha1
+
+discovery:
+  jobs:
+    - type: AWS/ES
+      regions:
+        - us-east-1
+      period: 60
+      statistics:
+        - Average
+      metrics:
+        - name: CPUUtilization
+        - name: JVMMemoryPressure
+        - name: FreeStorageSpace
+        - name: SysMemoryUtilization
+
+    - type: AWS/ElastiCache
+      regions:
+        - us-east-1
+      period: 60
+      statistics:
+        - Average
+      metrics:
+        - name: CPUUtilization
+        - name: DatabaseMemoryUsagePercentage
+        - name: CacheHitRate
+        - name: FreeableMemory
